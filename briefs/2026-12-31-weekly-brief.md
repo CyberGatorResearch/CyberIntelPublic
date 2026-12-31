@@ -1,5 +1,7 @@
 # Top New Cyber Threats: Week of December 24–31, 2026
 
+**TLP:WHITE**
+
 > **⚠️ AI-generated content.** This brief was generated using AI. It may
 > contain errors, omissions or outdated information. Verify every item against
 > its cited primary sources before acting on it. Detections linked below are
