@@ -1,0 +1,34 @@
+# ⚠️ AI-GENERATED AND UNTESTED. This rule was generated using AI. It may contain
+# errors and has not been tested in any environment. Review, tune and test it in a
+# non-production environment before use.
+title: Request to Movable Type mt-wizard.cgi (CVE-2026-125615)
+id: 178fb1e4-5c23-46a6-bb09-6ba7089bb016
+status: experimental
+description: |
+  AI-generated, untested. Detects HTTP requests to Movable Type's mt-wizard.cgi.
+  CVE-2026-125615 (in CISA KEV since 2026-12-23) is an unauthenticated OS command
+  injection reached through a crafted request to this script. On an installed
+  production site the setup wizard is rarely needed, so requests to it are worth
+  review.
+  What it misses: CVE-2026-139968 and CVE-2026-144980, whose entry points are not
+  described publicly; exploitation through renamed or relocated scripts; it does
+  not tell a malicious request from a legitimate setup run.
+  Brief item: briefs/2026-12-31-weekly-brief.md, item 8.
+references:
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-125615
+  - https://jvn.jp/en/jp/JVN87281170/
+author: AI-generated for CyberIntelPublic
+date: 2026-12-31
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - cve.2026-125615
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem|endswith: '/mt-wizard.cgi'
+  condition: selection
+falsepositives:
+  - First-time installation or administrator-run setup of Movable Type.
+level: medium
