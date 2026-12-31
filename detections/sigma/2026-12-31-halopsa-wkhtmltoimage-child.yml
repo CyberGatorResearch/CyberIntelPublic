@@ -1,0 +1,39 @@
+# ⚠️ AI-GENERATED AND UNTESTED. This rule was generated using AI. It may contain
+# errors and has not been tested in any environment. Review, tune and test it in a
+# non-production environment before use.
+title: Shell Spawned by wkhtmltoimage (HaloPSA Halo2Shell Post-Exploitation)
+id: 8c541c6a-f077-4413-b8b2-b554502c539b
+status: experimental
+description: |
+  AI-generated, untested. Detects wkhtmltoimage.exe starting a command shell or
+  PowerShell. Huntress describes the HaloPSA "Halo2Shell" chain (CVE-2026-160777)
+  reaching code execution through the email template preview, with the process
+  tree w3wp.exe > wkhtmltoimage.exe > cmd.exe > powershell.exe.
+  What it misses: the earlier stages of the chain (SQL execution, API key
+  creation, password reset), which start no process; other applications that
+  bundle wkhtmltoimage may also match (see false positives).
+  Brief item: briefs/2026-12-31-weekly-brief.md, item 2.
+references:
+  - https://www.huntress.com/blog/halo2shell-halopsa
+author: AI-generated for CyberIntelPublic
+date: 2026-12-31
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1059.003
+  - cve.2026-160777
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: '\wkhtmltoimage.exe'
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  condition: selection
+falsepositives:
+  - Unlikely in normal use. Check any other application on the host that bundles
+    wkhtmltoimage before tuning.
+level: high

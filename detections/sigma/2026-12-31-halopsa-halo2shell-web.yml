@@ -1,0 +1,42 @@
+# ⚠️ AI-GENERATED AND UNTESTED. This rule was generated using AI. It may contain
+# errors and has not been tested in any environment. Review, tune and test it in a
+# non-production environment before use.
+title: HaloPSA Halo2Shell Exploitation Attempt in Web Logs (CVE-2026-160777)
+id: f423f6ba-bde8-4f73-bc1e-7d31020f142b
+status: experimental
+description: |
+  AI-generated, untested. Detects web requests matching public reporting on the
+  HaloPSA "Halo2Shell" authentication bypass (CVE-2026-160777): requests to the
+  HaloPSA ticket or knowledge base vote APIs that carry the user agents published
+  by Huntress, and requests to the email template preview endpoint from those
+  agents.
+  What it misses: attackers who change the user agent (Huntress notes the
+  indicators are easy to change); exploitation through the hosted service, where
+  customers do not hold the IIS logs; POST bodies, which IIS does not log, so the
+  Slack import flags and sqllookup payloads themselves are not visible here.
+  Brief item: briefs/2026-12-31-weekly-brief.md, item 2.
+references:
+  - https://www.huntress.com/blog/halo2shell-halopsa
+  - https://nvd.nist.gov/vuln/detail/CVE-2026-160777
+author: AI-generated for CyberIntelPublic
+date: 2026-12-31
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - cve.2026-160777
+logsource:
+  category: webserver
+detection:
+  selection_uri:
+    cs-uri-stem|contains:
+      - '/api/Tickets'
+      - '/api/kbarticle/vote'
+      - '/api/EmailTemplate/preview'
+  selection_ua:
+    cs-user-agent|contains:
+      - 'Halo2Shell'
+      - 'halo-fp'
+  condition: selection_uri and selection_ua
+falsepositives:
+  - Authorized security testing that reuses the public proof-of-concept.
+level: critical

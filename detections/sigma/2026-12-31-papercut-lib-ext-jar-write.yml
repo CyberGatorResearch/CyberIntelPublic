@@ -1,0 +1,35 @@
+# ⚠️ AI-GENERATED AND UNTESTED. This rule was generated using AI. It may contain
+# errors and has not been tested in any environment. Review, tune and test it in a
+# non-production environment before use.
+title: JAR File Written to PaperCut server/lib-ext Directory
+id: 5521ceba-6e12-4da4-b732-f96328ee30c1
+status: experimental
+description: |
+  AI-generated, untested. Detects creation of a .jar file in the PaperCut NG/MF
+  server/lib-ext directory on Windows. PaperCut's 29 Dec 2026 bulletin lists
+  unexpected plug-ins in [install dir]/server/lib-ext/ as an indicator of
+  compromise and says the folder usually holds no .jar files.
+  What it misses: Linux and macOS servers; plug-ins with other extensions;
+  files written before endpoint logging was enabled; installs in custom paths
+  that do not contain "\server\lib-ext\".
+  Brief item: briefs/2026-12-31-weekly-brief.md, item 1.
+references:
+  - https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/
+author: AI-generated for CyberIntelPublic
+date: 2026-12-31
+tags:
+  - attack.persistence
+  - attack.t1505
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|contains|all:
+      - '\PaperCut'
+      - '\server\lib-ext\'
+    TargetFilename|endswith: '.jar'
+  condition: selection
+falsepositives:
+  - Legitimate PaperCut extensions installed by administrators or vendor support.
+level: high
