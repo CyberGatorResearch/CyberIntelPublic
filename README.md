@@ -1,5 +1,9 @@
 # CyberIntelPublic
 
+<p align="center">
+  <img src="images/cyberintelpublic-banner.jpeg" alt="CyberIntelPublic by CyberGator Research: weekly cyber threat briefings and starter Sigma and BigFix detections" width="600">
+</p>
+
 > **⚠️ AI-generated content.** Every brief and detection in this repository is
 > generated using AI. It may contain errors, omissions or outdated information.
 > Detections are **untested**. Verify everything against the cited primary
